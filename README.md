@@ -27,11 +27,18 @@ Simulate a realistic post-exploitation attack chain on a Windows endpoint and hu
 4. **11:32:27 UTC (Event ID 1):** PowerShell (`PID 4136`) spawned `schtasks.exe` (`PID 8608`) to create a recurring 5-minute scheduled task named `SystemHealthCheck` pointing to the dropped script.
 
 ## Evidence Screenshots
-*(Add your Event Viewer or PowerShell screenshots inside the `screenshots/` folder)*
-- `screenshots/01_sysmon_eid1_encoded_powershell.png`
-- `screenshots/02_sysmon_eid11_file_drop.png`
-- `screenshots/03_sysmon_eid13_registry_persistence.png`
-- `screenshots/04_sysmon_eid1_scheduled_task.png`
+
+### Stage 1: Encoded PowerShell Execution (Sysmon Event ID 1)
+![Stage 1 - Encoded PowerShell](screenshots/01_sysmon_eid1_encoded_powershell.png)
+
+### Stage 2: Suspicious File Drop (Sysmon Event ID 11)
+![Stage 2 - Suspicious File Drop](screenshots/02_sysmon_eid11_file_drop.png)
+
+### Stage 3: Registry Run Key Persistence (Sysmon Event ID 13)
+![Stage 3 - Registry Run Key Persistence](screenshots/03_sysmon_eid13_registry_persistence.png)
+
+### Stage 4: Scheduled Task Persistence (Sysmon Event ID 1)
+![Stage 4 - Scheduled Task Persistence](screenshots/04_sysmon_eid1_scheduled_task.png)
 
 ## Containment & Eradication
 All simulated persistence mechanisms and dropped files were verified and removed:
